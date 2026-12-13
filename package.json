@@ -1,0 +1,18 @@
+{
+  "name": "contractor-pass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A time-boxed access pass for an AI contractor agent: one path, an expiry, then 403, all in 1Claw's audit log",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "pass": "node --env-file-if-exists=.env src/cli.ts",
+    "setup": "node --env-file-if-exists=.env src/cli.ts setup",
+    "demo": "node --env-file-if-exists=.env src/cli.ts demo",
+    "build": "tsc --noEmit",
+    "test": "node --test test/pass.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": { "@1claw/sdk": "^0.63.7" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0" }
+}
