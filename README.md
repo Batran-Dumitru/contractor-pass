@@ -7,6 +7,15 @@ read access to **one** secret path for a limited time. While the pass is live th
 
 ![contractor-pass demo](docs/demo.gif)
 
+## Why I built this
+
+_Build log #06._
+
+- **Goal:** Give a contractor agent one secret for a fixed time, with no cleanup job to forget.
+- **Snag:** I expected a token minted before the expiry to keep working until it timed out.
+- **Fix:** A 1Claw policy with expires_at. It is checked on every read: 200 while the pass is live, 403 after, even on the same token. The grant and the denial are both in the audit log.
+- **What I learned:** Put the expiry on the permission, not on the credential.
+
 ## How 1Claw is used
 
 | What | File | 1Claw endpoint / feature |
